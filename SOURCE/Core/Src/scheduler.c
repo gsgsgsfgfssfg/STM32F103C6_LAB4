@@ -35,6 +35,7 @@ unsigned char SCH_Insert(void (*pFunction)(), unsigned int DELAY, unsigned int P
 		SCH_tasks_G[0].Delay = DELAY;
 		SCH_tasks_G[0].Period = PERIOD;
 		SCH_tasks_G[0].TaskID = TASKID;
+		SCH_tasks_G[0].RunMe = 0;
 	} else {
 		uint32_t sum=0;
 		uint8_t Index = 0;
@@ -49,6 +50,7 @@ unsigned char SCH_Insert(void (*pFunction)(), unsigned int DELAY, unsigned int P
 		SCH_tasks_G[Index].Delay = DELAY - sum;
 		SCH_tasks_G[Index].Period = PERIOD;
 		SCH_tasks_G[Index].TaskID = TASKID;
+		SCH_tasks_G[Index].RunMe = 0;
 		if (Index != SCH_count){
 			SCH_tasks_G[Index+1].Delay -= SCH_tasks_G[Index].Delay;
 		}
